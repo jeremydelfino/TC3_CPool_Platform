@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://openrouter.ai https://godbolt.org; base-uri 'none'">
+<title>Quêtes C | Epitech</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#141414; --side:#1a1a1a; --bar:#262626; --card:#232323; --line:#363636; --field:#6e6e6e;
+  --text:#e8e8e8; --muted:#a3a3a3; --blue:#809efc; --green:#00d084; --red:#ff6464; --orange:#ff7a4d; --yellow:#ffb400; --purple:#d87ae8;
+  --display:'Anton',Impact,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'Space Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg) radial-gradient(#2a2a2a 1px,transparent 1px) 0 0/24px 24px;color:var(--text);font:1rem/1.5 var(--body)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.15;margin:0;letter-spacing:.01em}
+h1{font-size:2rem} h2{font-size:1.5rem}
+h1::after,.title::after{content:"_";color:var(--green)}
+.label{font:700 .75rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+.label::after{content:"_"}
+.blue{color:var(--blue)} .green{color:var(--green)} .orange{color:var(--orange)} .purple{color:var(--purple)} .red{color:var(--red)}
+.muted{color:var(--muted)}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;background:transparent;border:1px solid var(--field);border-radius:2px;cursor:pointer}
+button:hover:not(:disabled){background:#333}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--blue);border-color:var(--blue);color:#101010;font-weight:600}
+button.primary:hover:not(:disabled){background:#9db4fd}
+input,select{width:100%;min-height:44px;padding:8px 12px;background:var(--bg);border:1px solid var(--field);border-radius:2px}
+a{color:var(--blue)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--card);padding:8px}
+.logo{font:400 1.5rem/1 var(--display);letter-spacing:.08em}
+
+header{display:flex;align-items:center;gap:16px;min-height:56px;padding:4px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+header .sp{flex:1}
+header button{white-space:nowrap;font-size:.875rem}
+#menu{display:none}
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr)}
+nav{background:var(--side);border-right:1px solid var(--line);padding:8px;min-height:calc(100vh - 57px)}
+nav h2{font:400 .75rem/1.4 var(--mono);color:var(--muted);letter-spacing:.12em;margin:16px 8px 8px}
+nav button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-color:transparent;padding:8px 12px;font-size:1rem}
+nav button b{font:700 .75rem var(--mono);width:24px;flex:none}
+nav button span{flex:1}
+nav button[aria-current]{background:var(--blue);color:#101010;font-weight:600}
+nav button[aria-current]:hover{background:#9db4fd}
+main{padding:16px;display:grid;gap:24px;align-content:start;max-width:1440px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);padding:24px;min-width:0}
+.hero{border-top:2px solid var(--blue);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.hero h1{flex:1;min-width:240px}
+.stat strong{display:block;font:400 1.5rem/1.2 var(--display);color:var(--green)}
+.stat span{font:.75rem var(--mono);color:var(--muted);text-transform:uppercase}
+.progress{display:flex;gap:2px;width:100%}
+.progress i{height:8px;flex:1;background:var(--line)} .progress i.ok{background:var(--green)} .progress i.cur{background:var(--blue)}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:start}
+.stack{display:grid;gap:24px;min-width:0}
+p{margin:0 0 12px;max-width:65ch}
+pre{margin:0;padding:12px;background:var(--bg);border:1px solid var(--line);overflow:auto;font:.875rem/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:.875em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted)}
+.editor{display:flex;background:var(--bg);border:1px solid var(--field);height:384px}
+.editor:focus-within{border-color:var(--blue)}
+.editor pre{border:0;color:var(--muted);text-align:right;overflow:hidden;user-select:none;white-space:pre;min-width:48px}
+textarea{flex:1;min-width:0;resize:none;border:0;outline:0;background:transparent;color:var(--text);padding:12px;font:.875rem/1.5 var(--mono);white-space:pre;tab-size:4}
+pre,textarea{font-variant-ligatures:none}
+.out{max-height:384px}
+.verdict{font:400 1.5rem var(--display);text-transform:uppercase;margin:0 0 12px}
+.test{border-left:4px solid var(--red);padding-left:12px;margin-bottom:12px}
+.test.ok{border-color:var(--green)}
+.err{color:var(--red)}
+.loader{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.loader p{margin:0}
+.spin{flex:none;width:32px;height:32px;border:4px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
+.skel i{display:block;height:12px;margin-bottom:12px;background:var(--line);animation:pulse 1.2s ease-in-out infinite alternate}
+.skel i:nth-child(2){width:85%}.skel i:nth-child(3){width:60%}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes pulse{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.spin,.skel i{animation:none}}
+
+#gate{min-height:100vh;display:grid;place-items:center;padding:16px}
+#gate .card{width:100%;max-width:480px;border-top:2px solid var(--blue)}
+#gate label{display:block;margin:16px 0 8px;font-weight:600}
+#gate .check{display:flex;gap:8px;align-items:center;font-weight:400}
+#gate .check input{width:24px;min-height:24px}
+.inline{display:flex;gap:8px}
+
+@media (max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:800px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  #menu{display:block}
+  nav{display:none;min-height:0;border-right:0}
+  nav.open{display:block}
+  .card{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form class="card" novalidate>
+    <div class="logo">{EPITECH}</div>
+    <h1 style="margin-top:24px">Quêtes C</h1>
+    <p class="muted">Apprends le C notion par notion. Une IA crée tes exercices, gcc vérifie ton code.</p>
+    <label for="key">Clé API OpenRouter</label>
+    <div class="inline">
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…" aria-describedby="keyhelp keyerr">
+      <button type="button" id="show" aria-pressed="false">Afficher</button>
+    </div>
+    <p id="keyhelp" class="muted" style="margin-top:8px">Pas de clé ? <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Crées-en une sur openrouter.ai</a>. Elle n'est envoyée qu'à OpenRouter.</p>
+    <p id="keyerr" class="err" role="alert"></p>
+    <label for="model">Modèle</label>
+    <select id="model">
+      <option value="anthropic/claude-haiku-5.5">Claude Haiku 5.5 (rapide, économique)</option>
+      <option value="anthropic/claude-sonnet-5.5">Claude Sonnet 5.5</option>
+      <option value="google/gemini-3.8-flash">Gemini 3.8 Flash</option>
+      <option value="openai/gpt-5.4-mini">GPT-5.4 mini</option>
+    </select>
+    <label class="check"><input type="checkbox" id="remember"> Mémoriser ma clé sur cet appareil</label>
+    <p class="muted">Ton code C est compilé sur le service public <a href="https://godbolt.org" target="_blank" rel="noopener">Compiler Explorer</a> : n'y mets rien de personnel.</p>
+    <button class="primary" id="enter" style="width:100%">Commencer l'aventure</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="nav">☰ Quêtes</button>
+    <span class="logo">{EPITECH}</span>
+    <span class="sp"></span>
+    <button id="logout">Changer de clé</button>
+  </header>
+  <div class="layout">
+    <nav id="nav" aria-label="Quêtes"></nav>
+    <main id="main" tabindex="-1">
+      <section class="card hero">
+        <h1 id="qtitle"></h1>
+        <div class="stat"><strong id="done"></strong><span>quêtes validées</span></div>
+        <div class="stat"><strong id="xp"></strong><span>XP</span></div>
+        <div class="progress" id="progress" aria-hidden="true"></div>
+      </section>
+      <div class="cols">
+        <div class="stack">
+          <section class="card">
+            <h2 class="label purple">Le cours</h2>
+            <div id="lesson"></div>
+          </section>
+          <section class="card" id="excard" aria-live="polite">
+            <h2 class="label orange">L'exercice</h2>
+            <div id="exercise"></div>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="card">
+            <h2 class="label blue" id="edlabel">Ton code</h2>
+            <div class="editor">
+              <pre id="gutter" aria-hidden="true"></pre>
+              <textarea id="code" spellcheck="false" autocapitalize="off" aria-labelledby="edlabel" aria-describedby="edhelp"></textarea>
+            </div>
+            <p id="edhelp" class="muted" style="margin:8px 0 0">Ctrl + Entrée pour lancer. Échap puis Tab pour sortir de l'éditeur.</p>
+            <div class="row">
+              <button class="primary" id="run">Lancer les tests</button>
+              <button id="hint">Demander un indice</button>
+              <button id="reset">Réinitialiser le code</button>
+            </div>
+          </section>
+          <section class="card" aria-live="polite">
+            <h2 class="label green">Console</h2>
+            <div id="console"><p class="muted">Lance ton code pour voir le résultat ici.</p></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script id="core">
+// Pure logic, checked by test.mjs
+const FORBIDDEN = /\b(printf|fprintf|sprintf|dprintf|puts|fputs|putchar|putc|fputc|write|scanf|gets|fgets|strlen|strcpy|strncpy|strcat|strcmp|strncmp|strdup|strstr|memcpy|memset|atoi|strtol|pow|sqrt|system)\s*\(/;
+function forbidden(code) {
+  const bare = code.replace(/\/\/.*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, ' ');
+  if (/^\s*#\s*include/m.test(bare)) return "#include est interdit : seul my_putchar est fourni.";
+  if (/\bmain\s*\(/.test(bare)) return "N'écris pas de main : la plateforme ajoute le sien, comme à Epitech.";
+  const m = bare.match(FORBIDDEN);
+  return m ? `La fonction ${m[1]} est interdite : seul my_putchar est autorisé.` : '';
+}
+const norm = s => s.replace(/\r/g, '').replace(/[ \t]+$/gm, '').replace(/\n+$/, '');
+// AI files sometimes redefine the provided my_putchar, which gcc rejects as a duplicate.
+const dropPutchar = c => c.replace(/(?:static\s+)?void\s+my_putchar\s*\(\s*(?:const\s+)?char\s+\w+\s*\)\s*\{[^{}]*\}/g, 'void my_putchar(char c);');
+function whyRejected(res) {
+  if (!res.compiled) return 'erreur de compilation :\n' + res.log.slice(0, 1500);
+  if (res.signal) return 'le programme plante ou boucle (' + res.signal + ')';
+  if (res.status !== 0) return 'main doit renvoyer 0, pas ' + res.status;
+  return res.out.trim() ? '' : "le programme n'affiche rien";
+}
+function parseExercise(text) {
+  const ex = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  for (const k of ['title', 'statement', 'prototype', 'solution', 'main'])
+    if (typeof ex[k] !== 'string' || !ex[k].trim()) throw new Error('champ manquant : ' + k);
+  ex.solution = dropPutchar(ex.solution);
+  ex.main = dropPutchar(ex.main);
+  ex.prototype = ex.prototype.trim().replace(/;$/, '');
+  return ex;
+}
+// One translation unit; my_putchar goes last so stdio never leaks into the student's code.
+const program = (source, main) => `#line 1 "ton_code.c"
+${source}
+${main === null ? '' : `#line 1 "main.c"\n${main}`}
+#line 1 "my_putchar.c"
+#include <stdio.h>
+__attribute__((constructor)) static void unbuffered(void) { setvbuf(stdout, 0, _IONBF, 0); }
+void my_putchar(char c) { putchar(c); }
+`;
+function readResult(d) {
+  const text = lines => (lines || []).map(l => l.text).join('\n').slice(0, 6000);
+  const compiled = d.didExecute === true;
+  const build = d.buildResult || d;
+  const killed = d.timedOut ? 'timeout' : (text(d.stderr).match(/terminated with signal:? (SIG\w+)/) || [])[1];
+  if (!compiled && build.code === 0) throw new Error("Le compilateur en ligne n'a pas pu exécuter le programme. Réessaie.");
+  return {compiled, log: text(build.stderr), out: text(d.stdout), errOut: text(d.stderr), signal: killed || '', status: d.code};
+}
+// The public compiler sometimes answers 5xx for a moment: try three times before giving up.
+async function retry(request, pause = 1500) {
+  for (let n = 1; ; n++) {
+    const r = await request();
+    if (r.status < 500 || n === 3) return r;
+    await new Promise(done => setTimeout(done, n * pause));
+  }
+}
+const starter = proto => `void my_putchar(char c);\n\n${proto}\n{\n    \n}\n`;
+</script>
+
+<script>
+const QUESTS = [
+ {s:'Les bases', t:'Premiers pas', p:`Un programme C est fait de fonctions. Ici tu n'as qu'un outil pour afficher : <code>my_putchar</code>, qui écrit un seul caractère. Chaque instruction finit par <code>;</code>.`,
+  c:`my_putchar('O');\nmy_putchar('K');\nmy_putchar('\\n');   // retour à la ligne`, ai:"appels successifs à my_putchar, une fonction sans paramètre. Aucune variable, condition ni boucle."},
+ {s:'Les bases', t:'Variables et types', p:`Une variable a un type et un nom. <code>int</code> contient un entier, <code>char</code> un caractère. Un <code>char</code> est un petit nombre (table ASCII) : on peut donc calculer avec.`,
+  c:`char letter = 'a';\nint offset = 2;\nmy_putchar(letter + offset);   // affiche c`, ai:"variables int et char, arithmétique simple, code ASCII, paramètres. Pas de condition ni de boucle."},
+ {s:'Les bases', t:'Conditions', p:`<code>if</code> exécute un bloc seulement si la condition est vraie ; <code>else</code> couvre l'autre cas. On compare avec <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;=</code>.`,
+  c:`if (age >= 18) {\n    my_putchar('M');\n} else {\n    my_putchar('m');\n}`, ai:"if / else if / else et opérateurs de comparaison, dans l'esprit de my_isneg. Pas de boucle."},
+ {s:'Les bases', t:'Boucles', p:`<code>while</code> répète tant que la condition est vraie. Pense toujours à faire avancer ton compteur, sinon la boucle ne s'arrête jamais.`,
+  c:`int i = 0;\nwhile (i < 3) {\n    my_putchar('*');\n    i = i + 1;\n}`, ai:"boucles while, dans l'esprit de my_print_alpha, my_print_digits, my_print_comb. Ni tableau ni chaîne."},
+ {s:'Les bases', t:'Fonctions et retour', p:`Une fonction reçoit des paramètres et renvoie un résultat avec <code>return</code>. Son prototype annonce le type de retour, le nom et les paramètres.`,
+  c:`int twice(int n)\n{\n    return n * 2;\n}`, ai:"une fonction qui reçoit des paramètres et RENVOIE une valeur. Ni tableau, ni pointeur, ni récursivité."},
+ {s:'Les bases', t:'Découper un nombre', p:`<code>/</code> entre entiers coupe la virgule, <code>%</code> donne le reste. À eux deux ils isolent les chiffres d'un nombre. Pour afficher le chiffre <code>d</code> : <code>'0' + d</code>.`,
+  c:`int n = 47;\nint tens = n / 10;    // 4\nint units = n % 10;   // 7`, ai:"division et modulo pour manipuler les chiffres d'un nombre, dans l'esprit de my_put_nbr. Ni tableau ni pointeur."},
+ {s:'Pointeurs', t:'Pointeurs', p:`Un pointeur contient l'adresse d'une variable. <code>&amp;x</code> donne l'adresse de x ; <code>*ptr</code> lit ou modifie la valeur à cette adresse. C'est ainsi qu'une fonction modifie les variables de l'appelant.`,
+  c:`int x = 4;\nint *ptr = &x;\n*ptr = 9;   // x vaut maintenant 9`, ai:"pointeurs sur int, modification via l'adresse, dans l'esprit de my_swap. Ni tableau ni chaîne."},
+ {s:'Pointeurs', t:'Chaînes de caractères', p:`Une chaîne est une suite de <code>char</code> terminée par <code>'\\0'</code>. On la reçoit par un pointeur sur son premier caractère et on avance jusqu'au <code>'\\0'</code>.`,
+  c:`// str vaut "hi"\nmy_putchar(str[0]);    // h\nmy_putchar(*(str + 1)); // i\n// str[2] vaut '\\0'`, ai:"chaînes terminées par \\0, dans l'esprit de my_putstr, my_strlen, my_evil_str. Si la fonction modifie la chaîne, le main doit passer un tableau char modifiable."},
+ {s:'Pointeurs', t:'Tableaux', p:`Un tableau range plusieurs valeurs du même type, à partir de l'indice 0. Passé à une fonction, il devient un pointeur : sa taille doit être donnée à part.`,
+  c:`int tab[3] = {5, 8, 2};\ntab[0];   // 5\ntab[2];   // 2`, ai:"tableaux d'int reçus par pointeur avec leur taille, dans l'esprit de my_sort_int_array."},
+ {s:'Récursivité', t:'Récursivité', p:`Une fonction récursive s'appelle elle-même. Il lui faut un cas d'arrêt, puis un appel sur un problème plus petit. En cas d'erreur ou de dépassement, renvoie 0.`,
+  c:`int sum_to(int n)\n{\n    if (n <= 0)\n        return 0;\n    return n + sum_to(n - 1);\n}`, ai:"récursivité, dans l'esprit de factorielle, puissance, nombre premier. Erreurs et dépassements renvoient 0."},
+ {s:'Atelier', t:'Bac à sable', free:true, p:`Terrain libre : écris un programme complet avec ton <code>main</code>. <code>my_putchar</code> est déjà fourni, et ici tu as le droit à toute la bibliothèque standard.`,
+  c:`Essaie ce que tu veux, rien ne compte dans ta progression.`},
+];
+const COMPILER = 'cg132'; // gcc 13.2
+const SANDBOX = `#include <stdio.h>\n\nvoid my_putchar(char c);\n\nint main(void)\n{\n    printf("Hello World of Tech\\n");\n    return 0;\n}\n`;
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const load = () => { try { return JSON.parse(localStorage.getItem('qc')) || {}; } catch { return {}; } };
+const state = Object.assign({done: [], ex: {}, code: {}, model: ''}, load());
+const save = () => { try { localStorage.setItem('qc', JSON.stringify(state)); } catch {} };
+let key = sessionStorage.getItem('qc-key') || localStorage.getItem('qc-key') || '';
+let cur = 0, ctrl = new AbortController(), busy = '', lastOutput = '';
+
+const unlocked = i => QUESTS[i].free || i === 0 || state.done.includes(i - 1);
+
+async function ai(messages, signal, json) {
+  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST', signal: AbortSignal.any([signal, AbortSignal.timeout(90000)]),
+    headers: {Authorization: 'Bearer ' + key, 'Content-Type': 'application/json'},
+    body: JSON.stringify({model: state.model, messages, ...(json && {response_format: {type: 'json_object'}})})
+  });
+  if (!r.ok) throw new Error({401: 'Clé refusée. Vérifie-la avec « Changer de clé ».', 402: 'Crédits OpenRouter insuffisants.', 429: 'Trop de requêtes, réessaie dans un instant.'}[r.status] || `OpenRouter a répondu ${r.status}. Réessaie ou change de modèle.`);
+  const text = (await r.json()).choices?.[0]?.message?.content;
+  if (!text) throw new Error("L'IA n'a rien répondu. Réessaie.");
+  return text;
+}
+
+async function compile(source, main, signal) {
+  const r = await retry(() => fetch(`https://godbolt.org/api/compiler/${COMPILER}/compile`, {
+    method: 'POST', signal: AbortSignal.any([signal, AbortSignal.timeout(45000)]),
+    headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify({source: program(source, main), options: {
+      userArguments: '-Wall -Wextra -fdiagnostics-color=never',
+      compilerOptions: {executorRequest: true}, filters: {execute: true}}})
+  }));
+  if (!r.ok) throw new Error(`Le service de compilation (godbolt.org) est en panne (erreur ${r.status}). Ton code est conservé : réessaie dans une minute.`);
+  return readResult(await r.json());
+}
+
+// The reference solution is run by gcc to get the expected output: the AI never guesses it.
+async function generate(i, signal, onStep) {
+  const q = QUESTS[i];
+  const prompt = `Tu crées un exercice de C pour un étudiant débutant de première année à Epitech.
+Notion : ${q.t}. Cadre : ${q.ai}
+Règles : le seul affichage disponible dans la fonction est void my_putchar(char c), déjà fournie. Aucune bibliothèque dans la solution. Une seule fonction à écrire, difficulté progressive mais courte. Varie le sujet (graine ${Math.floor(Math.random() * 1e6)}).
+Réponds uniquement en JSON avec ces chaînes :
+"title": titre court en français,
+"statement": énoncé en français, en texte simple, avec exemples ; précise exactement ce qui est affiché et/ou renvoyé,
+"prototype": le prototype C de la fonction, sans point-virgule,
+"solution": le fichier C de référence complet (déclare void my_putchar(char c); puis définit la fonction, et d'éventuelles fonctions auxiliaires),
+"main": un fichier main.c complet qui déclare my_putchar et la fonction, teste 4 à 6 cas dont les cas limites, et affiche chaque résultat sur sa propre ligne (printf et <stdio.h> autorisés ici uniquement). Sortie déterministe, sans adresses mémoire.`;
+  const messages = [{role: 'user', content: prompt}];
+  let reason;
+  for (let n = 0; n < 3; n++) {
+    onStep((n ? `Correction ${n}/2. ` : '') + "Étape 1/2 : l'IA rédige l'exercice…");
+    const text = await ai(messages, signal, true);
+    let ex;
+    try { ex = parseExercise(text); }
+    catch (e) { reason = 'JSON invalide : ' + e.message; }
+    if (ex) {
+      onStep('Étape 2/2 : gcc vérifie la solution et calcule la sortie attendue…');
+      const res = await compile(ex.solution, ex.main, signal);
+      reason = whyRejected(res);
+      if (!reason) { ex.expected = res.out; return ex; }
+    }
+    messages.push({role: 'assistant', content: text}, {role: 'user', content: `Ta réponse est refusée : ${reason}\nsolution et main sont compilés dans un seul fichier avec my_putchar, déjà définie : ne la redéfinis pas et ne répète aucune fonction. Renvoie le JSON complet corrigé.`});
+  }
+  throw new Error(`L'IA n'a pas produit d'exercice valide après 3 essais. Réessaie ou choisis un autre modèle. Détail : ${reason.slice(0, 600)}`);
+}
+
+function renderNav() {
+  const nav = $('nav'); nav.replaceChildren();
+  let section;
+  QUESTS.forEach((q, i) => {
+    if (q.s !== section) nav.append(el('h2', {textContent: `< ${section = q.s} />`}));
+    const ok = state.done.includes(i), open = unlocked(i);
+    const b = el('button', {disabled: !open, title: open ? '' : 'Valide la quête précédente pour débloquer', onclick: () => select(i)},
+      el('b', {textContent: q.free ? '>_' : String(i + 1).padStart(2, '0')}),
+      el('span', {textContent: q.t}),
+      el('b', {textContent: ok ? '✓' : open ? '' : '🔒', ariaLabel: ok ? 'validée' : open ? '' : 'verrouillée', role: 'img'}));
+    if (i === cur) b.setAttribute('aria-current', 'page');
+    nav.append(b);
+  });
+  const total = QUESTS.filter(q => !q.free).length;
+  $('done').textContent = `${state.done.length}/${total}`;
+  $('xp').textContent = state.done.length * 100;
+  $('progress').replaceChildren(...QUESTS.slice(0, total).map((_, i) => el('i', {className: state.done.includes(i) ? 'ok' : i === cur ? 'cur' : ''})));
+}
+
+function renderExercise() {
+  const q = QUESTS[cur], ex = state.ex[cur], box = $('exercise');
+  $('excard').hidden = !!q.free;
+  $('run').textContent = busy === 'run' ? 'Compilation…' : q.free ? 'Compiler et exécuter' : 'Lancer les tests';
+  $('run').disabled = !!busy || (!q.free && !ex);
+  $('hint').hidden = !!q.free;
+  $('hint').textContent = busy === 'hint' ? 'Indice en cours…' : 'Demander un indice';
+  $('hint').disabled = !!busy || !ex;
+  $('code').readOnly = !q.free && !ex;
+  if (q.free) return;
+  if (busy === 'gen') return box.replaceChildren(...loader());
+  if (!ex) return box.replaceChildren(el('p', {textContent: "Aucun exercice pour cette quête pour l'instant."}),
+    el('button', {className: 'primary', textContent: 'Générer un exercice', onclick: newExercise}));
+  box.replaceChildren(
+    el('p', {}, el('strong', {textContent: ex.title})),
+    el('p', {textContent: ex.statement, style: 'white-space:pre-wrap'}),
+    el('pre', {textContent: ex.prototype + ';'}),
+    el('details', {}, el('summary', {textContent: 'Voir le main de test et la sortie attendue'}),
+      el('pre', {textContent: ex.main}), el('p', {textContent: 'Sortie attendue :', style: 'margin-top:12px'}), el('pre', {textContent: ex.expected})),
+    el('p', {className: 'muted', textContent: 'Exercice généré par IA.', style: 'margin-top:12px'}),
+    el('button', {textContent: 'Générer un autre exercice', disabled: !!busy, onclick: () => confirm(`Remplacer « ${ex.title} » et ton code pour cette quête ?`) && newExercise()}));
+}
+
+function loader() {
+  const time = el('p', {className: 'muted', ariaHidden: 'true', textContent: '0 s'}), start = Date.now();
+  const timer = setInterval(() => time.isConnected ? time.textContent = Math.round((Date.now() - start) / 1000) + ' s' : clearInterval(timer), 1000);
+  return [
+    el('div', {className: 'loader'}, el('span', {className: 'spin', ariaHidden: 'true'}),
+      el('div', {}, el('p', {id: 'step', textContent: "Préparation de l'exercice…"}), time)),
+    el('div', {className: 'skel', ariaHidden: 'true'}, el('i'), el('i'), el('i')),
+    el('button', {textContent: 'Annuler', onclick: () => select(cur, false)})
+  ];
+}
+
+function setCode(v) { $('code').value = v; gutter(); }
+function gutter() { $('gutter').textContent = $('code').value.split('\n').map((_, i) => i + 1).join('\n'); $('gutter').scrollTop = $('code').scrollTop; }
+
+function select(i, autoGenerate = true) {
+  ctrl.abort(); ctrl = new AbortController(); busy = ''; lastOutput = '';
+  cur = i;
+  const q = QUESTS[i];
+  $('qtitle').textContent = q.t;
+  $('lesson').replaceChildren(el('p', {innerHTML: q.p}), el('pre', {textContent: q.c})); // q.p is our own static text
+  setCode(state.code[i] ?? (q.free ? SANDBOX : state.ex[i] ? starter(state.ex[i].prototype) : ''));
+  $('console').replaceChildren(el('p', {className: 'muted', textContent: 'Lance ton code pour voir le résultat ici.'}));
+  $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded', false);
+  renderNav(); renderExercise();
+  if (autoGenerate && !q.free && !state.ex[i]) newExercise();
+}
+
+// Runs one async action; a quest change aborts it so results never land on the wrong quest.
+async function task(name, fn, onError) {
+  const signal = ctrl.signal;
+  busy = name; renderExercise();
+  try { await fn(signal, cur); }
+  catch (e) {
+    if (signal.aborted) return;
+    busy = ''; renderExercise();
+    return onError(e.name === 'TimeoutError' ? 'Délai dépassé. Réessaie.' : e instanceof TypeError ? 'Connexion impossible. Vérifie ton réseau.' : e.message);
+  }
+  if (!signal.aborted) { busy = ''; renderExercise(); }
+}
+
+function newExercise() {
+  task('gen', async (signal, i) => {
+    const ex = await generate(i, signal, text => { if (!signal.aborted) $('step').textContent = text; });
+    if (signal.aborted) return;
+    state.ex[i] = ex; delete state.code[i]; save();
+    setCode(starter(ex.prototype));
+  }, msg => {
+    $('exercise').prepend(el('p', {className: 'err', role: 'alert', textContent: msg}));
+  });
+}
+
+const fail = msg => $('console').replaceChildren(el('p', {className: 'err', textContent: msg}));
+
+function showResult(r, ex, i) {
+  const c = $('console'), pre = t => el('pre', {className: 'out', textContent: t});
+  c.replaceChildren();
+  const crash = r.signal ? (/timeout|SIGKILL/.test(r.signal) ? 'Programme arrêté : trop long (boucle infinie ?).' : `Programme planté : ${r.signal}.`) : '';
+  if (!r.compiled) c.append(el('p', {className: 'verdict red', textContent: 'Erreur de compilation'}), pre(r.log));
+  else if (ex) {
+    const got = norm(r.out).split('\n'), want = norm(ex.expected).split('\n');
+    const ok = !crash && norm(r.out) === norm(ex.expected);
+    c.append(el('p', {className: 'verdict ' + (ok ? 'green' : 'red'), textContent: ok ? 'Quête validée ! +100 XP' : 'Pas encore'}));
+    if (ok && state.done.includes(i)) c.firstChild.textContent = 'Tests réussis';
+    if (crash) c.append(el('p', {className: 'err', textContent: crash}));
+    if (!ok) {
+      let n = want.findIndex((l, k) => l !== got[k]); if (n < 0) n = want.length;
+      c.append(el('div', {className: 'test'},
+        el('p', {textContent: `Première différence à la ligne ${n + 1} de la sortie.`}),
+        el('p', {textContent: 'Attendu :'}), pre(want[n] ?? '(rien de plus)'),
+        el('p', {textContent: 'Obtenu :'}), pre(got[n] ?? '(rien)')));
+      c.append(el('details', {}, el('summary', {textContent: 'Toute ta sortie'}), pre(r.out || '(vide)')));
+    } else {
+      c.append(pre(r.out));
+      if (!state.done.includes(i)) { state.done.push(i); save(); renderNav(); }
+      if (QUESTS[i + 1] && !QUESTS[i + 1].free) c.append(el('div', {className: 'row'}, el('button', {className: 'primary', textContent: 'Quête suivante →', onclick: () => select(i + 1)})));
+    }
+    if (r.log) c.append(el('details', {}, el('summary', {textContent: 'Avertissements de gcc'}), pre(r.log)));
+  } else {
+    c.append(pre(r.out + r.errOut || '(aucune sortie)'));
+    if (crash) c.append(el('p', {className: 'err', textContent: crash}));
+    else c.append(el('p', {className: 'muted', textContent: `Code de retour : ${r.status}`}));
+    if (r.log) c.append(pre(r.log));
+  }
+  lastOutput = c.textContent.slice(0, 3000);
+}
+
+function run() {
+  if ($('run').disabled) return;
+  const q = QUESTS[cur], ex = state.ex[cur], source = $('code').value;
+  const bad = !q.free && forbidden(source);
+  if (bad) return fail(bad);
+  $('console').replaceChildren(el('p', {textContent: 'Compilation en cours…'}));
+  task('run', async (signal, i) => {
+    const r = await compile(source, q.free ? null : ex.main, signal);
+    if (!signal.aborted) showResult(r, q.free ? null : ex, i);
+  }, fail);
+}
+
+$('run').onclick = run;
+$('hint').onclick = () => {
+  const ex = state.ex[cur], code = $('code').value;
+  const box = el('p', {textContent: 'Le mentor réfléchit…', style: 'white-space:pre-wrap'});
+  $('console').querySelector('.hint')?.remove();
+  $('console').prepend(el('div', {className: 'hint'}, el('p', {className: 'label purple', textContent: 'Indice IA'}), box));
+  task('hint', async signal => {
+    box.textContent = await ai([
+      {role: 'system', content: "Tu es un mentor Epitech. Donne UN indice court en français, en texte simple, qui aide l'étudiant à avancer. N'écris jamais la solution ni de code complet."},
+      {role: 'user', content: `Exercice : ${ex.statement}\nPrototype : ${ex.prototype}\nMon code :\n${code}\nDernier résultat :\n${lastOutput || 'pas encore lancé'}`}
+    ], signal);
+  }, msg => { box.textContent = msg; box.className = 'err'; });
+};
+$('reset').onclick = () => {
+  if (!confirm(`Effacer ton code de la quête « ${QUESTS[cur].t} » ?`)) return;
+  delete state.code[cur]; save();
+  setCode(QUESTS[cur].free ? SANDBOX : state.ex[cur] ? starter(state.ex[cur].prototype) : '');
+};
+
+const code = $('code');
+let escaped = false;
+code.addEventListener('input', () => { state.code[cur] = code.value; save(); gutter(); });
+code.addEventListener('scroll', () => $('gutter').scrollTop = code.scrollTop);
+code.addEventListener('keydown', e => {
+  if (e.key === 'Escape') return void (escaped = true);
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); return; }
+  if (!code.readOnly && !e.shiftKey && ((e.key === 'Tab' && !escaped) || e.key === 'Enter')) {
+    e.preventDefault();
+    const before = code.value.slice(0, code.selectionStart);
+    const indent = before.slice(before.lastIndexOf('\n') + 1).match(/^ */)[0];
+    // execCommand is deprecated but is the only way to keep native undo
+    document.execCommand('insertText', false, e.key === 'Tab' ? '    ' : '\n' + indent + (before.endsWith('{') ? '    ' : ''));
+  }
+  escaped = false;
+});
+
+$('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('nav').classList.toggle('open'));
+
+function start() {
+  $('gate').hidden = true; $('app').hidden = false;
+  let i = 0; while (i < 9 && state.done.includes(i)) i++;
+  select(i);
+}
+$('show').onclick = () => {
+  const hidden = $('key').type === 'password';
+  $('key').type = hidden ? 'text' : 'password';
+  $('show').textContent = hidden ? 'Masquer' : 'Afficher';
+  $('show').setAttribute('aria-pressed', hidden);
+};
+document.querySelector('#gate form').onsubmit = async e => {
+  e.preventDefault();
+  const value = $('key').value.trim(), err = $('keyerr');
+  const show = m => { err.textContent = m; $('key').setAttribute('aria-invalid', 'true'); $('key').focus(); };
+  if (!value) return show('Colle ta clé OpenRouter pour continuer.');
+  err.textContent = ''; $('enter').disabled = true; $('enter').textContent = 'Vérification de la clé…';
+  try {
+    const r = await fetch('https://openrouter.ai/api/v1/key', {headers: {Authorization: 'Bearer ' + value}, signal: AbortSignal.timeout(15000)});
+    if (!r.ok) show(r.status === 401 ? 'Clé refusée par OpenRouter. Vérifie que tu l’as copiée en entier.' : `OpenRouter a répondu ${r.status}. Réessaie.`);
+    else {
+      key = value; state.model = $('model').value; save();
+      sessionStorage.setItem('qc-key', key);
+      if ($('remember').checked) localStorage.setItem('qc-key', key); else localStorage.removeItem('qc-key');
+      $('key').value = '';
+      start();
+    }
+  } catch { show('Impossible de joindre OpenRouter. Vérifie ta connexion.'); }
+  $('enter').disabled = false; $('enter').textContent = "Commencer l'aventure";
+};
+$('logout').onclick = () => {
+  ctrl.abort(); key = '';
+  sessionStorage.removeItem('qc-key'); localStorage.removeItem('qc-key');
+  $('app').hidden = true; $('gate').hidden = false; $('key').focus();
+};
+if (state.model) $('model').value = state.model;
+if (key) start();
+</script>
+</body>
+</html>
